@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hồ sơ cá nhân | Nguyen Hai Anh</title>
+  <meta name="description" content="Hồ sơ cá nhân hiện đại với hiệu ứng mượt, tự động và nhiều tính năng nổi bật." />
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'ui-sans-serif', 'system-ui'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui'],
+            hello: ['Great Vibes', 'cursive']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81'
+            }
+          },
+          boxShadow: {
+            glow: '0 10px 30px rgba(99,102,241,.35)'
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* Background depth */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(255,255,255,.14), transparent 60%),
+        radial-gradient(900px 500px at -10% 20%, rgba(255,255,255,.10), transparent 55%),
+        linear-gradient(135deg, rgba(99,102,241,.18), rgba(147,51,234,.18));
+      pointer-events: none;
+      z-index: 0;
+      background-size: cover;
+    }
+    .noise {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" opacity="0.04" viewBox="0 0 100 100"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" /></filter><rect width="100%" height="100%" filter="url(%23n)" /></svg>');
+    }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(16px); transition: all .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* Marquee */
+    .marquee { display: flex; gap: 1rem; animation: scrollX 18s linear infinite; }
+    @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Hover tilt */
+    .tilt:hover { transform: translateY(-4px) rotateX(1.2deg) rotateY(-1.2deg); }
+    .tilt { transition: transform .35s ease; transform-style: preserve-3d; }
+
+    /* Gradient text helper */
+    .gtext { background: linear-gradient(92deg, #a78bfa, #60a5fa, #34d399, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Glass */
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* Intro animations and styles */
+    .intro-pop { animation: introPop .8s ease both; }
+    .fade-out { animation: fadeOut .7s ease forwards; }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+    @keyframes introPop { 0% { opacity: 0; transform: translateY(10px) scale(.96); } 60% { opacity: 1; transform: translateY(0) scale(1.02); } 100% { transform: scale(1); } }
+
+    /* Big Hello title like iPhone */
+    .hello-title {
+      font-size: 50px; /* Reduced font size */
+      line-height: 1.05;
+      text-shadow:
+        0 6px 18px rgba(0,0,0,.3),
+        0 0 22px rgba(147,51,234,.25);
+      letter-spacing: .5px;
+      margin-top: -10px;
+    }
+    /* Animated gradient sweep through text */
+    .hello-gradient {
+      background-image: linear-gradient(90deg, #fff 0%, #d0c2ff 25%, #a6b4ff 50%, #bfffe6 75%, #fff 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradMove 5.5s ease-in-out infinite;
+    }
+    @keyframes gradMove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    /* Gentle breathing scale for the line */
+    .breath { animation: breath 4.2s ease-in-out infinite; }
+    @keyframes breath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+    /* Cursor blink */
+    #introCursor { display:inline-block; width: .5ch; margin-left:6px; opacity:.9; animation: blink 1s steps(2,end) infinite }
+    @keyframes blink { 0%,49%{opacity:.9} 50%,100%{opacity:0} }
+
+    /* Progress bar removed */
+
+    /* Floating sparkles + soft orbs */
+    #introFx { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    .spark { position:absolute; border-radius:9999px; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0)); filter: drop-shadow(0 0 6px rgba(255,255,255,.45)); opacity:.8; animation: float1 var(--d,8s) ease-in-out infinite; }
+    @keyframes float1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(10px,-16px) scale(1.15); } }
+
+    .orb { position:absolute; border-radius:9999px; filter: blur(40px); opacity:.12; animation: drift var(--t,16s) ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate(var(--x,0),var(--y,0)) scale(1); } to { transform: translate(calc(var(--x,0) * -1), calc(var(--y,0) * -1)) scale(1.05); } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-950 via-violet-950 to-fuchsia-900 min-h-screen text-white relative font-body">
+  <!-- Intro Overlay (NO LOGO) -->
+  <div id="intro" class="fixed inset-0 z-[60] flex items-center justify-center bg-gradient-to-br from-indigo-950 via-violet-950 to-fuchsia-900" style="width: 100vw; height: 100vh; padding: 5px;">
+    <div id="introFx">
+      <!-- Soft orbs -->
+      <span class="orb" style="width:280px;height:280px;left:8%;top:18%;background:#8b5cf6;--x:40px;--y:30px;--t:18s"></span>
+      <span class="orb" style="width:320px;height:320px;right:10%;bottom:14%;background:#ec4899;--x:36px;--y:-28px;--t:20s"></span>
+      <span class="orb" style="width:220px;height:220px;left:40%;top:65%;background:#22d3ee;--x:-24px;--y:22px;--t:16s"></span>
+    </div>
+    <div class="text-center px-3 intro-pop" style="padding-bottom: 5%;">
+      <!-- Big "Xin chào" like iPhone hello -->
+      <p class="hello-title font-hello hello-gradient breath" style="padding-top: 5%;">
+        <span id="introTyped" style="width: 100%;"></span><span id="introCursor">|</span>
+      </p>
+      <div class="mt-6 h-2 w-[320px] max-w-[95vw] rounded-full bg-white/10 overflow-hidden mx-auto">
+        <div id="introBar" class="h-full w-0"></div>
+      </div>
+      <p class="mt-3 text-white/70" style="font-size: 0.8em;">Nhấn bất kỳ đâu để bỏ qua</p>
+    </div>
+  </div>
+
+  <div class="noise"></div>
+
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6">
+      <nav class="mt-6 mb-4 rounded-2xl glass bg-white/5 border border-white/10 shadow-glow">
+        <div class="flex items-center justify-between px-5 py-3">
+          <a href="#" class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-500/20 border border-white/15">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-brand-300">
+                <path d="M4 12a8 8 0 1016 0A8 8 0 104 12Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="font-display font-extrabold text-xl tracking-tight">Nguyen Hai Anh</span>
+          </a>
+          <div class="hidden md:flex items-center gap-1">
+            <a href="#about" class="px-4 py-2 rounded-xl hover:bg-white/10 transition">Giới thiệu</a>
+            <a href="#skills" class="px-4 py-2 rounded-xl hover:bg-white/10 transition">Kỹ năng</a>
+            <a href="#projects" class="px-4 py-2 rounded-xl hover:bg-white/10 transition">Dự án</a>
+            <a href="#experience" class="px-4 py-2 rounded-xl hover:bg-white/10 transition">Kinh nghiệm</a>
+            <a href="#contact" class="px-4 py-2 rounded-xl hover:bg-white/10 transition">Liên hệ</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="themeBtn" class="rounded-xl px-3 py-2 bg-white/10 hover:bg-white/20 transition border border-white/15" aria-label="Đổi giao diện">
+              <span class="flex items-center gap-2">
+                <svg id="sun" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.93 19.07l1.41-1.41"/><path d="M17.66 6.34l1.41-1.41"/></g></svg>
+                <svg id="moon" class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span class="hidden sm:inline">Chủ đề</span>
+              </span>
+            </button>
+            <a href="#contact" class="rounded-xl px-4 py-2 bg-brand-500 hover:bg-brand-600 transition shadow-glow">Liên hệ</a>
+            <button class="md:hidden rounded-xl px-3 py-2 bg-white/10 hover:bg-white/20 transition border border-white/15" id="menuBtn">Menu</button>
+          </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileNav" class="hidden md:hidden px-5 pb-4">
+          <div class="grid gap-2">
+            <a href="#about" class="px-4 py-3 rounded-xl hover:bg-white/10 transition">Giới thiệu</a>
+            <a href="#skills" class="px-4 py-3 rounded-xl hover:bg-white/10 transition">Kỹ năng</a>
+            <a href="#projects" class="px-4 py-3 rounded-xl hover:bg-white/10 transition">Dự án</a>
+            <a href="#experience" class="px-4 py-3 rounded-xl hover:bg-white/10 transition">Kinh nghiệm</a>
+            <a href="#contact" class="px-4 py-3 rounded-xl hover:bg-white/10 transition">Liên hệ</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative z-10">
+    <div class="max-w-7xl mx-auto px-6 pt-6 md:pt-12">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="reveal show">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-5 glass">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="greet" class="text-sm text-white/80">Xin chào!</span>
+          </div>
+          <h1 class="font-display text-4xl md:text-6xl font-extrabold leading-tight">
+            Tôi là <span class="gtext">Nguyen Hai Anh</span>
+          </h1>
+          <p class="mt-3 text-lg text-white/80">
+            <span id="typed" class="font-semibold"></span>
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 transition shadow-glow">Xem dự án</a>
+            <button id="cvBtn" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">Tải CV (mẫu)</button>
+            <button id="copyEmail" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">Sao chép email</button>
+          </div>
+
+          <div class="mt-8 overflow-hidden">
+            <div class="flex items-center gap-3">
+              <div class="marquee">
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Frontend</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">UI/UX</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Animation</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">React</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Tailwind</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Accessibility</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Frontend</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">UI/UX</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Animation</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">React</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Tailwind</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Accessibility</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="reveal md:justify-self-end">
+          <div class="relative">
+            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-brand-500 to-fuchsia-500 opacity-30 blur-2xl"></div>
+            <div class="relative rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8 tilt">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-white/70">Cấp độ</p>
+                  <p class="text-2xl font-bold">Senior Frontend</p>
+                </div>
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400/20 border border-white/15">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2l3 7h7l-5.5 4 2.1 7L12 17l-6.6 3 2.1-7L2 9h7l3-7z" stroke="currentColor" stroke-width="1.4"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="mt-4 text-white/80">Tập trung vào trải nghiệm người dùng tinh tế, hiệu năng cao và các tương tác sống động.</p>
+              <div class="grid grid-cols-3 gap-3 mt-6">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-center">
+                  <p class="text-3xl font-extrabold" data-counter="48">0</p>
+                  <p class="text-white/70">Dự án</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-center">
+                  <p class="text-3xl font-extrabold" data-counter="9">0</p>
+                  <p class="text-white/70">Năm</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-center">
+                  <p class="text-3xl font-extrabold" data-counter="23">0</p>
+                  <p class="text-white/70">Khách hàng</p>
+                </div>
+              </div>
+              <div class="mt-6 rounded-2xl bg-gradient-to-r from-brand-500/20 to-fuchsia-500/20 p-4 border border-white/10">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-white/80">Tình trạng</p>
+                    <p class="font-semibold text-emerald-300">Mở nhận dự án</p>
+                  </div>
+                  <a href="#contact" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 transition">Trao đổi ngay</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>      
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="relative z-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-1 reveal">
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold">Giới thiệu</h2>
+          <p class="mt-3 text-white/80">Tôi thiết kế và xây dựng giao diện giúp sản phẩm trở nên thân thiện, nhanh, và đáng nhớ.</p>
+        </div>
+        <div class="lg:col-span-2 reveal">
+          <div class="rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8">
+            <ul class="space-y-4">
+              <li class="flex items-start gap-4">
+                <span class="mt-1 w-8 h-8 rounded-xl bg-brand-500/20 border border-white/10 inline-flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold">Thiết kế hướng người dùng</p>
+                  <p class="text-white/70">Tập trung hành trình người dùng và tính nhất quán hình ảnh.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="mt-1 w-8 h-8 rounded-xl bg-brand-500/20 border border-white/10 inline-flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20l9-5-9-5-9 5 9 5z" stroke="currentColor" stroke-width="2"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold">Hiệu ứng tinh tế</p>
+                  <p class="text-white/70">Hiệu ứng vào/ra mượt mà, hover có chiều sâu, tối ưu cho mọi thiết bị.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="mt-1 w-8 h-8 rounded-xl bg-brand-500/20 border border-white/10 inline-flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold">Tối ưu hiệu năng</p>
+                  <p class="text-white/70">Ưu tiên tốc độ tải và tính khả dụng.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>        
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="relative z-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="reveal">
+            <h2 class="font-display text-3xl md:text-4xl font-extrabold">Kỹ năng</h2>
+            <p class="mt-2 text-white/80">Một số kỹ năng chính và mức độ thành thạo.</p>
+          </div>
+          <div class="reveal flex gap-2">
+            <button class="filter-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-scope="all">Tất cả</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-scope="frontend">Frontend</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-scope="design">Thiết kế</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="skill reveal" data-type="frontend">
+            <div class="flex items-center justify-between">
+              <p class="font-semibold">HTML/CSS</p>
+              <p class="text-white/70"><span data-percent="92">92</span>%</p>
+            </div>
+            <div class="h-3 mt-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="progress h-full rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500 w-0"></div>
+            </div>
+          </div>
+          <div class="skill reveal" data-type="frontend">
+            <div class="flex items-center justify-between">
+              <p class="font-semibold">JavaScript</p>
+              <p class="text-white/70"><span data-percent="88">88</span>%</p>
+            </div>
+            <div class="h-3 mt-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="progress h-full rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500 w-0"></div>
+            </div>
+          </div>
+          <div class="skill reveal" data-type="frontend">
+            <div class="flex items-center justify-between">
+              <p class="font-semibold">React</p>
+              <p class="text-white/70"><span data-percent="84">84</span>%</p>
+            </div>
+            <div class="h-3 mt-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="progress h-full rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500 w-0"></div>
+            </div>
+          </div>
+          <div class="skill reveal" data-type="design">
+            <div class="flex items-center justify-between">
+              <p class="font-semibold">UI/UX</p>
+              <p class="text-white/70"><span data-percent="86">86</span>%</p>
+            </div>
+            <div class="h-3 mt-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="progress h-full rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500 w-0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="relative z-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="reveal">
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold">Dự án tiêu biểu</h2>
+          <p class="mt-2 text-white/80">Một vài dự án gọn nhẹ để bạn xem nhanh.</p>
+        </div>
+        <div class="reveal flex flex-wrap gap-2">
+          <button class="tag px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-tag="all">Tất cả</button>
+          <button class="tag px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-tag="web">Web</button>
+          <button class="tag px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-tag="ui">UI</button>
+          <button class="tag px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15" data-tag="tool">Công cụ</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <article class="card reveal tilt group" data-tags="web ui">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 glass">
+            <div class="aspect-video relative">
+              <div class="absolute inset-0 bg-gradient-to-tr from-brand-500/30 to-fuchsia-500/30"></div>
+              <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-sm">Dashboard tương tác</div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">Glow Dashboard</h3>
+              <p class="text-white/70 mt-1">Bảng điều khiển tối giản, hoạt ảnh tinh tế.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex gap-2">
+                  <span class="px-2 py-1 text-xs rounded bg-white/10 border border-white/10">Web</span>
+                  <span class="px-2 py-1 text-xs rounded bg-white/10 border border-white/10">UI</span>
+                </div>
+                <button class="see-btn px-3 py-2 rounded-lg bg-brand-500/80 hover:bg-brand-600 transition">Xem nhanh</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal tilt group" data-tags="tool web">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 glass">
+            <div class="aspect-video relative">
+              <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/30 to-cyan-500/30"></div>
+              <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-sm">Tạo màu thương hiệu</div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">Brand Color Kit</h3>
+              <p class="text-white/70 mt-1">Công cụ màu sắc cho thiết kế nhất quán.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex gap-2">
+                  <span class="px-2 py-1 text-xs rounded bg-white/10 border border-white/10">Web</span>
+                  <span class="px-2 py-1 text-xs rounded bg-white/10 border border-white/10">Công cụ</span>
+                </div>
+                <button class="see-btn px-3 py-2 rounded-lg bg-brand-500/80 hover:bg-brand-600 transition">Xem nhanh</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal tilt group" data-tags="ui">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-white/5 glass">
+            <div class="aspect-video relative">
+              <div class="absolute inset-0 bg-gradient-to-tr from-pink-500/30 to-rose-500/30"></div>
+              <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-sm">Bộ UI linh hoạt</div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">Feather UI Pack</h3>
+              <p class="text-white/70 mt-1">Thành phần giao diện nhất quán, dễ mở rộng.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex gap-2">
+                  <span class="px-2 py-1 text-xs rounded bg-white/10 border border-white/10">UI</span>
+                </div>
+                <button class="see-btn px-3 py-2 rounded-lg bg-brand-500/80 hover:bg-brand-600 transition">Xem nhanh</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section id="experience" class="relative z-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8">
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold reveal">Kinh nghiệm</h2>
+        <div class="mt-6 relative pl-6">
+          <div class="absolute left-3 top-0 bottom-0 w-0.5 bg-white/15"></div>
+
+          <div class="reveal relative mb-8">
+            <span class="absolute -left-[22px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-400 border border-white/20"></span>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-5">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold">Lead Frontend • Công ty ABC</p>
+                <span class="text-white/70 text-sm">2022 - Nay</span>
+              </div>
+              <p class="text-white/80 mt-2">Dẫn dắt nhóm 6 người, tối ưu hiệu năng và trải nghiệm.</p>
+            </div>
+          </div>
+
+          <div class="reveal relative mb-8">
+            <span class="absolute -left-[22px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border border-white/20"></span>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-5">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold">Senior Frontend • Studio XYZ</p>
+                <span class="text-white/70 text-sm">2019 - 2022</span>
+              </div>
+              <p class="text-white/80 mt-2">Xây dựng hệ thống component và guideline UI/UX.</p>
+            </div>
+          </div>
+
+          <div class="reveal relative">
+            <span class="absolute -left-[22px] top-1.5 w-3.5 h-3.5 rounded-full bg-fuchsia-400 border border-white/20"></span>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-5">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold">Frontend Engineer • Start-up 123</p>
+                <span class="text-white/70 text-sm">2016 - 2019</span>
+              </div>
+              <p class="text-white/80 mt-2">Tối ưu tốc độ tải trang và quy trình phát triển.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="relative z-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8">
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold reveal">Đánh giá</h2>
+        <div class="mt-6 overflow-hidden">
+          <div id="carousel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-transform duration-500">
+            <div class="reveal rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-white/80">“Hợp tác rất tuyệt! Tốc độ và chất lượng đều vượt kỳ vọng.”</p>
+              <p class="mt-3 font-semibold">Nguyễn Minh – PM</p>
+            </div>
+            <div class="reveal rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-white/80">“Thiết kế tinh tế, giao tiếp rõ ràng, luôn đúng thời hạn.”</p>
+              <p class="mt-3 font-semibold">Trần Lan – Designer</p>
+            </div>
+            <div class="reveal rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-white/80">“Khả năng xử lý animation rất mượt, trải nghiệm khác biệt.”</p>
+              <p class="mt-3 font-semibold">Phạm Đức – Tech Lead</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 flex justify-center gap-3">
+          <button id="prev" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15">Trước</button>
+          <button id="next" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15">Sau</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="relative z-10 mt-16 mb-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8 reveal">
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold">Liên hệ</h2>
+          <p class="mt-2 text-white/80">Mình sẽ phản hồi trong 24h. Biểu mẫu này chỉ là Demo hiển thị.</p>
+          <div class="mt-6 grid gap-4">
+            <label class="grid gap-2">
+              <span>Tên của bạn</span>
+              <input type="text" placeholder="VD: Trần Anh" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:ring-2 focus:ring-brand-500">
+            </label>
+            <label class="grid gap-2">
+              <span>Email của bạn</span>
+              <input type="email" placeholder="name@email.com" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:ring-2 focus:ring-brand-500">
+            </label>
+            <label class="grid gap-2">
+              <span>Nội dung</span>
+              <textarea rows="4" placeholder="Hãy cho mình biết bạn cần gì..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </label>
+            <button id="contactSubmit" class="mt-2 px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 transition shadow-glow">Gửi (Demo)</button>
+            <p class="text-sm text-white/70">Lưu ý: Canva Code không thể gửi email trực tiếp. Biểu mẫu sẽ hiển thị thông báo xác nhận mẫu.</p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl glass bg-white/5 border border-white/10 p-6 md:p-8 reveal">
+          <h3 class="font-semibold text-xl">Thông tin</h3>
+          <div class="mt-4 grid gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 inline-flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span>TP. Hồ Chí Minh, Việt Nam</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 inline-flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4l8 8 8-8" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <a href="mailto:dang.viet@example.com" class="hover:underline">dang.viet@example.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 inline-flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span>Khả dụng: 9:00 - 18:00 (GMT+7)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 inline-flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 10v4l4 2 6-3V9l-6 3-4-2z" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <div class="flex gap-2">
+                <a href="#" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20">LinkedIn</a>
+                <a href="#" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20">GitHub</a>
+                <a href="#" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20">Dribbble</a>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 rounded-2xl bg-gradient-to-r from-brand-500/20 to-fuchsia-500/20 p-4 border border-white/10">
+            <p class="font-semibold">Đang nhận hợp tác dự án mới.</p>
+            <p class="text-white/80">Hãy gửi mô tả ngắn về nhu cầu của bạn để mình tư vấn giải pháp phù hợp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/70">© <span id="year"></span> Nguyen Hai Anh. Tất cả các quyền được bảo lưu.</p>
+      <div class="flex items-center gap-3">
+        <a href="#top" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15">Về đầu trang</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden">
+    <div class="rounded-xl bg-emerald-500 text-white px-4 py-3 shadow-lg">Đã sao chép email!</div>
+  </div>
+
+  <!-- Modal (Demo contact) -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-6">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative max-w-md w-full rounded-2xl bg-white/10 border border-white/15 p-6 glass">
+      <h4 class="font-semibold text-xl">Đã nhận thông tin (Demo)</h4>
+      <p class="mt-2 text-white/80">Cảm ơn bạn! Đây chỉ là minh họa hiển thị trong trình duyệt.</p>
+      <div class="mt-4 flex justify-end">
+        <button id="closeModal" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 transition">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (menuBtn) menuBtn.addEventListener('click', ()=> mobileNav.classList.toggle('hidden'));
+
+    // Theme toggle with memory
+    const themeBtn = document.getElementById('themeBtn');
+    const sun = document.getElementById('sun');
+    const moon = document.getElementById('moon');
+    const root = document.documentElement;
+    function setTheme(dark) {
+      if (dark) {
+        root.classList.add('dark');
+        sun.classList.remove('hidden'); moon.classList.add('hidden');
+      } else {
+        root.classList.remove('dark');
+        sun.classList.add('hidden'); moon.classList.remove('hidden');
+      }
+      localStorage.setItem('prefers-dark', dark ? '1' : '0');
+    }
+    setTheme(localStorage.getItem('prefers-dark') === '1');
+    themeBtn.addEventListener('click', ()=> setTheme(!root.classList.contains('dark')));
+
+    // Greeting based on time
+    const greet = document.getElementById('greet');
+    const now = new Date().getHours();
+    greet.textContent = now < 11 ? 'Chào buổi sáng 👋' : now < 18 ? 'Chào buổi chiều ☀️' : 'Chào buổi tối 🌙';
+
+    // Typewriter effect in Hero
+    const typed = document.getElementById('typed');
+    const roles = ['Frontend Developer', 'UI/UX Enthusiast', 'Animation Lover', 'Problem Solver'];
+    let r = 0, c = 0, deleting = false;
+    function typeLoop() {
+      const current = roles[r];
+      typed.textContent = current.slice(0, c);
+      if (!deleting) {
+        if (c < current.length) c++;
+        else { deleting = true; setTimeout(typeLoop, 1200); return; }
+      } else {
+        if (c > 0) c--;
+        else { deleting = false; r = (r + 1) % roles.length; }
+      }
+      setTimeout(typeLoop, deleting ? 36 : 64);
+    }
+    typeLoop();
+
+    // Counters animation
+    document.querySelectorAll('[data-counter]').forEach(el=>{
+      const target = +el.getAttribute('data-counter');
+      let v = 0;
+      const step = Math.max(1, Math.floor(target/60));
+      const tick = ()=> {
+        v = Math.min(target, v + step);
+        el.textContent = v;
+        if (v < target) requestAnimationFrame(tick);
+      };
+      tick();
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+          if (entry.target.classList.contains('skill')) {
+            const percent = entry.target.querySelector('[data-percent]').getAttribute('data-percent');
+            const bar = entry.target.querySelector('.progress');
+            bar.style.width = '0%';
+            setTimeout(()=> { bar.style.transition = 'width 1.2s ease'; bar.style.width = percent + '%'; }, 50);
+          }
+        }
+      });
+    }, {threshold: .15});
+    reveals.forEach(el=>io.observe(el));
+
+    // Skills filter
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const scope = btn.getAttribute('data-scope');
+        document.querySelectorAll('#skills .skill').forEach(item=>{
+          const type = item.getAttribute('data-type');
+          item.style.display = (scope === 'all' || scope === type) ? '' : 'none';
+        });
+      });
+    });
+
+    // Project tags
+    const tags = document.querySelectorAll('.tag');
+    const cards = document.querySelectorAll('.card');
+    tags.forEach(t=>{
+      t.addEventListener('click', ()=>{
+        const tg = t.getAttribute('data-tag');
+        tags.forEach(x=>x.classList.remove('ring','ring-brand-500'));
+        t.classList.add('ring','ring-brand-500');
+        cards.forEach(card=>{
+          const list = card.getAttribute('data-tags').split(' ');
+          card.style.display = (tg === 'all' || list.includes(tg)) ? '' : 'none';
+        });
+      });
+    });
+
+    // Project quick view demo
+    document.querySelectorAll('.see-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        window.alert('Bản xem nhanh (Demo): Bạn có thể liên kết dự án thật tại đây.');
+      });
+    });
+
+    // Carousel
+    const carousel = document.getElementById('carousel');
+    function stepCarousel(dir=1){
+      const items = Array.from(carousel.children);
+      carousel.appendChild(items[0]);
+    }
+    let auto = setInterval(()=>stepCarousel(1), 3500);
+    document.getElementById('prev').addEventListener('click', ()=>{ stepCarousel(-1); resetAuto(); });
+    document.getElementById('next').addEventListener('click', ()=>{ stepCarousel(1); resetAuto(); });
+    function resetAuto(){ clearInterval(auto); auto = setInterval(()=>stepCarousel(1), 3500); }
+
+    // Contact demo modal
+    const contactSubmit = document.getElementById('contactSubmit');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    contactSubmit.addEventListener('click', ()=> modal.classList.remove('hidden'));
+    closeModal.addEventListener('click', ()=> modal.classList.add('hidden'));
+    modal.addEventListener('click', (e)=> { if (e.target === modal) modal.classList.add('hidden'); });
+
+    // Copy email + toast
+    const copyEmailBtn = document.getElementById('copyEmail');
+    const toast = document.getElementById('toast');
+    copyEmailBtn.addEventListener('click', async ()=>{
+      await navigator.clipboard.writeText('dang.viet@example.com');
+      toast.classList.remove('hidden');
+      setTimeout(()=> toast.classList.add('hidden'), 1600);
+    });
+
+    // CV sample download
+    document.getElementById('cvBtn').addEventListener('click', ()=>{
+      const content = `Nguyen Hai Anh - CV (Mẫu)
+      
+Tóm tắt:
+- Frontend Developer tập trung trải nghiệm người dùng, chuẩn accessible, và animation tinh tế.
+
+Kỹ năng:
+- HTML/CSS, JavaScript, React, Tailwind, UI/UX
+
+Kinh nghiệm:
+- Lead Frontend • Công ty ABC (2022 - Nay)
+- Senior Frontend • Studio XYZ (2019 - 2022)
+
+Liên hệ:
+- Email: dang.viet@example.com
+`;
+      const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'DangViet_CV_Mau.txt'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // INTRO: typing "Xin chào" big, multi-language cycle, sparkles, progress + skip
+    const intro = document.getElementById('intro');
+    const bar = document.getElementById('introBar');
+    const introTyped = document.getElementById('introTyped');
+    const greetings = ['Xin chào', 'Hello', 'こんにちは', '안녕하세요', 'Hola', 'مرحبا'];
+    let gi = 0, ci = 0, del = false;
+
+    function typeHello() {
+      const text = greetings[gi];
+      introTyped.textContent = text.slice(0, ci);
+      if (!del) {
+        if (ci < text.length) {
+          ci++;
+          setTimeout(typeHello, 64 + Math.random()*34);
+        } else {
+          setTimeout(()=> { del = true; typeHello(); }, 900);
+        }
+      } else {
+        if (ci > 0) {
+          ci--;
+          setTimeout(typeHello, 36 + Math.random()*22);
+        } else {
+          del = false;
+          gi = (gi + 1) % greetings.length;
+          setTimeout(typeHello, 120);
+        }
+      }
+    }
+    typeHello();
+
+    // Sparkles
+    const fx = document.getElementById('introFx');
+    for(let s=0; s<18; s++){
+      const dot = document.createElement('span');
+      dot.className = 'spark';
+      const size = Math.random()*8 + 4;
+      dot.style.width = size+'px'; dot.style.height = size+'px';
+      dot.style.left = (Math.random()*100)+'%';
+      dot.style.top = (Math.random()*100)+'%';
+      dot.style.setProperty('--d', (6+Math.random()*6)+'s');
+      fx.appendChild(dot);
+    }
+
+    // Skip intro on click with a smooth fade
+    intro.addEventListener('click', ()=>{
+      intro.classList.add('fade-out');
+      setTimeout(()=> intro.style.display='none', 700);
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971b1a0765428b32',t:'MTc1NTYyMTcyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
